@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useCurrentUser } from "@/features/auth/hooks";
+import { InquiryForm } from "@/features/leads/components/inquiry-form";
 import { useProperty } from "@/features/properties/hooks";
 import {
   formatBdtCompact,
@@ -301,18 +302,7 @@ export function PropertyDetail() {
             </div>
 
             {user ? (
-              <div className="space-y-2">
-                <Link
-                  href={`/account?inquire=${encodeURIComponent(property.slug)}`}
-                  className={cn(buttonVariants(), "w-full h-10")}
-                >
-                  Request consultation
-                </Link>
-                <p className="text-xs text-muted-foreground">
-                  Signed in as {user.full_name}. Direct inquiry form arrives in
-                  Phase 4.
-                </p>
-              </div>
+              <InquiryForm property={property} />
             ) : (
               <div className="space-y-2">
                 <Link
