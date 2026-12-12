@@ -1,5 +1,5 @@
-import { PhaseOneStatus } from "@/features/health/components/phase-one-status";
+import { LandingPage } from "@/features/home/components/landing-page";
 
 export default function HomePage() {
-  return <PhaseOneStatus />;
+  return <LandingPage />;
 }

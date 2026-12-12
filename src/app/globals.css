@@ -55,6 +55,8 @@
 :root {
   --gold: #cfa564;
   --emerald-deep: #09221c;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   --background: #f9f5ef;
   --foreground: #0f1f1b;
@@ -142,8 +144,25 @@
   }
   html {
     @apply font-sans scroll-smooth;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-background text-foreground antialiased selection:bg-gold/30 selection:text-foreground;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

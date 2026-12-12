@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "motion/react";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
+import { authKeys } from "@/features/auth/hooks";
+import { AUTH_UNAUTHORIZED_EVENT } from "@/lib/api/token";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -19,6 +22,15 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       }),
   );
 
+  useEffect(() => {
+    const onUnauthorized = () => {
+      queryClient.setQueryData(authKeys.me(), null);
+    };
+    window.addEventListener(AUTH_UNAUTHORIZED_EVENT, onUnauthorized);
+    return () =>
+      window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, onUnauthorized);
+  }, [queryClient]);
+
   return (
     <ThemeProvider
       attribute="class"
@@ -26,10 +38,12 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      <QueryClientProvider client={queryClient}>
-        {children}
-        <Toaster richColors position="top-right" closeButton />
-      </QueryClientProvider>
+      <MotionConfig reducedMotion="user">
+        <QueryClientProvider client={queryClient}>
+          {children}
+          <Toaster richColors position="top-right" closeButton />
+        </QueryClientProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }
