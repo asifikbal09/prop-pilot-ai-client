@@ -4,13 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { FiMapPin, FiRefreshCw } from "react-icons/fi";
+import { FiRefreshCw } from "react-icons/fi";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { PropertyCard } from "@/features/properties/components/property-card";
 import { useProperties } from "@/features/properties/hooks";
-import type { Property } from "@/features/properties/types";
-import { formatBdtCompact, formatSqft } from "@/lib/format/currency";
 import { cn } from "@/lib/utils";
 
 const CITIES = ["All", "Dhaka", "Chattogram", "Sylhet"] as const;
@@ -34,86 +33,6 @@ const CITY_DIRECTORY = [
     note: "Family residences and diaspora investment properties",
   },
 ] as const;
-
-function ResidenceCard({
-  property,
-  featured = false,
-}: {
-  property: Property;
-  featured?: boolean;
-}) {
-  const imageSrc = property.image_urls[0] || "/images/hero-residence.jpg";
-  const handover =
-    typeof property.extra_details.handover_status === "string"
-      ? property.extra_details.handover_status
-      : null;
-
-  return (
-    <article
-      className={cn(
-        "group flex flex-col border-b border-border pb-6",
-        featured && "md:col-span-2",
-      )}
-    >
-      <div
-        className={cn(
-          "relative overflow-hidden rounded-lg bg-muted",
-          featured ? "aspect-[16/9]" : "aspect-[4/3]",
-        )}
-      >
-        <Image
-          src={imageSrc}
-          alt={property.title}
-          fill
-          sizes={
-            featured
-              ? "(max-width: 768px) 100vw, 66vw"
-              : "(max-width: 768px) 100vw, 33vw"
-          }
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-        />
-        <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="rounded bg-emerald-deep/90 px-2.5 py-1 text-xs font-medium text-[#f9f5ef] backdrop-blur-xs">
-            {property.listing_type === "rent" ? "For rent" : "For sale"}
-          </span>
-          {handover && (
-            <span className="rounded bg-background/90 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-xs">
-              {handover}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h3 className="font-heading text-2xl font-normal leading-snug text-foreground">
-              {property.title}
-            </h3>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-              <FiMapPin className="size-3.5 shrink-0" />
-              <span className="truncate">
-                {property.area}, {property.city}
-              </span>
-            </p>
-          </div>
-          <p className="shrink-0 text-right text-lg font-medium tabular-nums text-foreground">
-            {formatBdtCompact(property.price_bdt, {
-              listingType: property.listing_type,
-            })}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs tabular-nums text-muted-foreground">
-          {property.bedrooms > 0 && <span>{property.bedrooms} Bed</span>}
-          {property.bathrooms > 0 && <span>{property.bathrooms} Bath</span>}
-          <span>{formatSqft(property.area_sqft)}</span>
-          <span className="capitalize">{property.property_type}</span>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 export function LandingPage() {
   const [city, setCity] = useState<CityFilter>("All");
@@ -171,15 +90,15 @@ export function LandingPage() {
               Chattogram, and Sylhet with transparent BDT pricing.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#residences"
+              <Link
+                href="/properties"
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "h-12 bg-[#f9f5ef] px-6 text-sm font-medium text-emerald-deep hover:bg-[#f9f5ef]/90",
                 )}
               >
                 Explore residences
-              </a>
+              </Link>
               <Link
                 href="/register"
                 className={cn(
@@ -287,15 +206,31 @@ export function LandingPage() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-x-8 gap-y-12 md:grid-cols-3">
-            {properties.map((property, index) => (
-              <ResidenceCard
-                key={property.id}
-                property={property}
-                featured={index === 0 && properties.length >= 2}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+              {properties.map((property, index) => (
+                <PropertyCard
+                  key={property.id}
+                  property={property}
+                  featured={index === 0 && properties.length >= 2}
+                />
+              ))}
+            </div>
+            <div className="mt-10 flex justify-end">
+              <Link
+                href={
+                  city === "All"
+                    ? "/properties"
+                    : `/properties?city=${encodeURIComponent(city)}`
+                }
+                className={buttonVariants({ variant: "outline" })}
+              >
+                {city === "All"
+                  ? "View all residences"
+                  : `View all in ${city}`}
+              </Link>
+            </div>
+          </>
         )}
       </section>
 

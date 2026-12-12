@@ -68,12 +68,16 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
 
           <nav className="hidden items-center gap-7 text-sm md:flex">
             <Link
-              href="/#residences"
+              href="/properties"
               className={cn(
                 "transition-colors",
-                overHero
-                  ? "text-[#f9f5ef]/80 hover:text-[#f9f5ef]"
-                  : "text-muted-foreground hover:text-foreground",
+                pathname.startsWith("/properties")
+                  ? overHero
+                    ? "font-medium text-[#f9f5ef]"
+                    : "font-medium text-foreground"
+                  : overHero
+                    ? "text-[#f9f5ef]/80 hover:text-[#f9f5ef]"
+                    : "text-muted-foreground hover:text-foreground",
               )}
             >
               Residences
@@ -134,7 +138,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
                 <FiMenu className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-44">
-                <DropdownMenuItem render={<Link href="/#residences" />}>
+                <DropdownMenuItem render={<Link href="/properties" />}>
                   Residences
                 </DropdownMenuItem>
                 <DropdownMenuItem render={<Link href="/#cities" />}>

@@ -1,17 +1,27 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { QueryParams } from "@/lib/api/client";
 import { propertiesApi } from "./api";
+import type { PropertyFilters } from "./types";
 
 export const propertyKeys = {
   all: ["properties"] as const,
-  list: (params?: QueryParams) => [...propertyKeys.all, "list", params] as const,
+  list: (filters?: PropertyFilters) =>
+    [...propertyKeys.all, "list", filters ?? {}] as const,
+  detail: (slug: string) => [...propertyKeys.all, "detail", slug] as const,
 };
 
-export function useProperties(params?: QueryParams) {
+export function useProperties(filters?: PropertyFilters) {
   return useQuery({
-    queryKey: propertyKeys.list(params),
-    queryFn: () => propertiesApi.list(params),
+    queryKey: propertyKeys.list(filters),
+    queryFn: () => propertiesApi.list(filters),
+  });
+}
+
+export function useProperty(slug: string) {
+  return useQuery({
+    queryKey: propertyKeys.detail(slug),
+    queryFn: () => propertiesApi.getBySlug(slug),
+    enabled: Boolean(slug),
   });
 }

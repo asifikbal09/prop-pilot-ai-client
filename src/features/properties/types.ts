@@ -1,6 +1,7 @@
 export type PropertyType = "apartment" | "house" | "commercial" | "land";
 export type ListingType = "sale" | "rent";
 export type PropertyStatus = "available" | "under_offer" | "sold" | "rented";
+export type PropertySort = "newest" | "price_asc" | "price_desc" | "area_desc";
 
 export interface Property {
   id: string;
@@ -23,6 +24,21 @@ export interface Property {
   is_active: boolean;
   created_at: string;
   updated_at: string;
+}
+
+export interface PropertyFilters {
+  q?: string;
+  city?: string;
+  area?: string;
+  property_type?: PropertyType;
+  listing_type?: ListingType;
+  status?: PropertyStatus;
+  min_price?: number;
+  max_price?: number;
+  min_bedrooms?: number;
+  sort?: PropertySort;
+  page?: number;
+  page_size?: number;
 }
 
 export interface PropertyPage {

@@ -35,10 +35,10 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-[#f9f5ef]/75">
               <li>
                 <Link
-                  href="/#residences"
+                  href="/properties"
                   className="transition-colors hover:text-[#f9f5ef]"
                 >
-                  Selected residences
+                  All residences
                 </Link>
               </li>
               <li>
