@@ -22,6 +22,8 @@ export type LeadTimeline =
 
 export type LeadSource = "web" | "ai_chat" | "phone" | "referral" | "walk_in";
 
+export type LeadSortOption = "newest" | "score_desc" | "score_asc";
+
 export interface Lead {
   id: string;
   user_id: string | null;
@@ -57,6 +59,42 @@ export interface LeadInquiryPayload {
   min_bedrooms?: number | null;
   timeline: LeadTimeline;
   notes?: string;
+}
+
+export interface LeadUpdatePayload {
+  full_name?: string;
+  email?: string;
+  phone?: string;
+  listing_type?: ListingType | null;
+  preferred_type?: PropertyType | null;
+  preferred_city?: string;
+  preferred_area?: string;
+  budget_min_bdt?: number | null;
+  budget_max_bdt?: number | null;
+  min_bedrooms?: number | null;
+  timeline?: LeadTimeline;
+  notes?: string;
+  source?: LeadSource;
+  status?: LeadStatus;
+}
+
+export interface LeadFilters {
+  q?: string;
+  status?: LeadStatus;
+  tier?: LeadTier;
+  source?: LeadSource;
+  city?: string;
+  min_score?: number;
+  sort?: LeadSortOption;
+  page?: number;
+  page_size?: number;
+}
+
+export interface LeadPage {
+  items: Lead[];
+  total: number;
+  page: number;
+  page_size: number;
 }
 
 export interface PropertyMatch {

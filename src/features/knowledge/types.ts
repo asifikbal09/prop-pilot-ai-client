@@ -10,6 +10,12 @@ export interface KnowledgeChunk {
   updated_at: string;
 }
 
+export interface KnowledgeChunkCreatePayload {
+  source: KnowledgeSource;
+  title: string;
+  content: string;
+}
+
 export interface KnowledgeChunkPage {
   items: KnowledgeChunk[];
   total: number;
@@ -29,4 +35,10 @@ export interface KnowledgeSearchParams {
   mode?: SearchMode;
   source?: KnowledgeSource;
   limit?: number;
+}
+
+export interface IngestResult {
+  policies: number;
+  properties: number;
+  total: number;
 }

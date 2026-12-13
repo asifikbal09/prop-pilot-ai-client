@@ -1,15 +1,20 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { knowledgeApi } from "./api";
-import type { KnowledgeSearchParams, KnowledgeSource } from "./types";
+import type {
+  KnowledgeChunkCreatePayload,
+  KnowledgeSearchParams,
+  KnowledgeSource,
+} from "./types";
 
 export const knowledgeKeys = {
   all: ["knowledge"] as const,
   search: (params: KnowledgeSearchParams) =>
     [...knowledgeKeys.all, "search", params] as const,
-  list: (source?: KnowledgeSource) =>
-    [...knowledgeKeys.all, "list", source ?? "all"] as const,
+  list: (source?: KnowledgeSource, page = 1) =>
+    [...knowledgeKeys.all, "list", source ?? "all", page] as const,
 };
 
 export function useKnowledgeSearch(params: KnowledgeSearchParams) {
@@ -21,9 +26,57 @@ export function useKnowledgeSearch(params: KnowledgeSearchParams) {
   });
 }
 
-export function useKnowledgeChunks(source?: KnowledgeSource) {
+export function useKnowledgeChunks(source?: KnowledgeSource, page = 1) {
   return useQuery({
-    queryKey: knowledgeKeys.list(source),
-    queryFn: () => knowledgeApi.list({ source, page: 1, page_size: 20 }),
+    queryKey: knowledgeKeys.list(source, page),
+    queryFn: () => knowledgeApi.list({ source, page, page_size: 20 }),
+  });
+}
+
+export function useIngestKnowledge() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: knowledgeApi.ingest,
+    onSuccess: (res) => {
+      queryClient.invalidateQueries({ queryKey: knowledgeKeys.all });
+      toast.success(
+        `Ingested ${res.total} chunks (${res.policies} policies, ${res.properties} properties)`,
+      );
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Could not ingest knowledge base");
+    },
+  });
+}
+
+export function useCreateKnowledgeChunk() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: KnowledgeChunkCreatePayload) =>
+      knowledgeApi.createChunk(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: knowledgeKeys.all });
+      toast.success("Knowledge chunk added");
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Could not add knowledge chunk");
+    },
+  });
+}
+
+export function useDeleteKnowledgeChunk() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (chunkId: string) => knowledgeApi.deleteChunk(chunkId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: knowledgeKeys.all });
+      toast.success("Knowledge chunk deleted");
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Could not delete knowledge chunk");
+    },
   });
 }

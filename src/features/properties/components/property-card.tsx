@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const STATUS_LABEL: Record<Property["status"], string> = {
   available: "Available",
-  under_offer: "Under offer",
+  reserved: "Reserved",
   sold: "Sold",
   rented: "Rented",
 };

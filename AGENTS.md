@@ -43,13 +43,18 @@ src/
 │   ├── providers/         # AppProviders (Theme, QueryClient, Sonner, 401 listener)
 │   └── ui/                # shadcn/ui primitives (Base UI)
 ├── features/              # Mirrors server/app/modules/*
+│   ├── admin/             # Admin CRM components (overview, properties, leads, followups, knowledge)
 │   ├── auth/              # types, schemas, api, hooks, components (AuthGuard, AuthShell, forms)
+│   ├── chat/              # types, api, hooks, AdvisorWorkspace
+│   ├── followups/         # types, api, hooks
 │   ├── health/            # types, api, hooks
 │   ├── home/              # LandingPage
-│   └── properties/        # types, api, hooks (expand in Phase 3)
+│   ├── knowledge/         # types, api, hooks, KnowledgeExplorer
+│   ├── leads/             # types, schemas, api, hooks, InquiryForm, MyInquiriesSection
+│   └── properties/        # types, api, hooks, PropertyCard, PropertiesCatalog, PropertyDetail
 └── lib/
     ├── api/               # config.ts, token.ts, errors.ts, client.ts
-    ├── format/            # currency.ts (BDT Crore/Lakh & sft formatters)
+    ├── format/            # currency.ts (BDT Crore/Lakh & sft), date.ts (formatDateTime)
     └── utils.ts           # cn()
 ```
 

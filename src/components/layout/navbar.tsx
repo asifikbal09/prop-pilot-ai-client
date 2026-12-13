@@ -221,9 +221,13 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
                   <span>Account settings</span>
                 </DropdownMenuItem>
                 {user.role === "admin" && (
-                  <DropdownMenuItem disabled className="flex items-center gap-2">
+                  <DropdownMenuItem
+                    render={
+                      <Link href="/admin" className="flex items-center gap-2" />
+                    }
+                  >
                     <FiShield className="size-4 text-muted-foreground" />
-                    <span>Admin role active</span>
+                    <span>Admin dashboard</span>
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
