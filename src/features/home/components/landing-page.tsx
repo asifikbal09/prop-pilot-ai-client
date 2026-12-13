@@ -100,13 +100,13 @@ export function LandingPage() {
                 Explore residences
               </Link>
               <Link
-                href="/register"
+                href="/advisor"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "h-12 border-white/25 bg-white/5 px-6 text-sm font-normal text-[#f9f5ef] hover:bg-white/15 hover:text-[#f9f5ef]",
                 )}
               >
-                Create buyer account
+                Ask AI advisor
               </Link>
             </div>
           </motion.div>

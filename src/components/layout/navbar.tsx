@@ -83,15 +83,34 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
               Residences
             </Link>
             <Link
-              href="/#cities"
+              href="/advisor"
               className={cn(
                 "transition-colors",
-                overHero
-                  ? "text-[#f9f5ef]/80 hover:text-[#f9f5ef]"
-                  : "text-muted-foreground hover:text-foreground",
+                pathname.startsWith("/advisor")
+                  ? overHero
+                    ? "font-medium text-[#f9f5ef]"
+                    : "font-medium text-foreground"
+                  : overHero
+                    ? "text-[#f9f5ef]/80 hover:text-[#f9f5ef]"
+                    : "text-muted-foreground hover:text-foreground",
               )}
             >
-              Locations
+              Advisor
+            </Link>
+            <Link
+              href="/knowledge"
+              className={cn(
+                "transition-colors",
+                pathname.startsWith("/knowledge")
+                  ? overHero
+                    ? "font-medium text-[#f9f5ef]"
+                    : "font-medium text-foreground"
+                  : overHero
+                    ? "text-[#f9f5ef]/80 hover:text-[#f9f5ef]"
+                    : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              Guides
             </Link>
             {user && (
               <Link
@@ -141,8 +160,11 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
                 <DropdownMenuItem render={<Link href="/properties" />}>
                   Residences
                 </DropdownMenuItem>
-                <DropdownMenuItem render={<Link href="/#cities" />}>
-                  Locations
+                <DropdownMenuItem render={<Link href="/advisor" />}>
+                  Advisor
+                </DropdownMenuItem>
+                <DropdownMenuItem render={<Link href="/knowledge" />}>
+                  Guides
                 </DropdownMenuItem>
                 {user && (
                   <DropdownMenuItem render={<Link href="/account" />}>

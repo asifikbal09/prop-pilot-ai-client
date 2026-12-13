@@ -43,10 +43,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#cities"
+                  href="/advisor"
                   className="transition-colors hover:text-[#f9f5ef]"
                 >
-                  Dhaka, Chattogram, Sylhet
+                  AI property advisor
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/knowledge"
+                  className="transition-colors hover:text-[#f9f5ef]"
+                >
+                  Bangladesh property guides
                 </Link>
               </li>
               <li>
